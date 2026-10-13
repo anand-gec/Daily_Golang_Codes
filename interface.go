@@ -53,3 +53,40 @@ func main() {
 	newPayment.makePayment(100)
 
 }
+
+/*
+// new One 
+package main
+
+import "fmt"
+
+type Voice interface {
+	Say()
+}
+type Speak struct {
+	c Cat
+	d Dog
+}
+
+type Cat struct{}
+
+func (c Cat) Say() {
+	fmt.Println("Cat Speak like MeoW")
+}
+
+type Dog struct{}
+
+func (d Dog) Say() {
+	fmt.Println("Dog Speak ling Bhow")
+}
+
+func main() {
+	fmt.Println("Animal Speak Wise...")
+	var s Speak
+	voice := []Voice{s.c, s.d}
+	for _, v := range voice {
+		v.Say()
+	}
+}
+
+*/
