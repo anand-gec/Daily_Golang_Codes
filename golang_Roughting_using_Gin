@@ -95,3 +95,20 @@ func getUrlData(c *gin.Context) {
 		"age":  age,
 	})
 }
+
+
+
+/*
+// used for middleware  also used for middleware file to newly created file also implemented in hare ....
+func Authenticate(c *gin.Context) {
+	// c.Next() to direct bypass the authentications functions and it will show the output directly
+	if !(c.Request.Header.Get("Token") == "auth") {
+		c.AbortWithStatusJSON(500, gin.H{
+			"Message": "Token Not Present",
+		})
+		return
+	}
+	c.Next()
+}
+
+*/
