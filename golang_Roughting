@@ -1,0 +1,97 @@
+package main
+
+import (
+	"io/ioutil"
+	"main/middleware"
+
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	router := gin.Default()
+
+	// to add password
+	// auth := gin.BasicAuth(gin.Accounts{
+	// 	"user":  "pass",
+	// 	"user2": "pass2",
+	// 	"user3": "pass3",
+	// })
+
+	// // router.GET("/getData", getData)
+	// // router.GET("/getQueryString", getQueryString)
+	// // http://localhost:9090/getQueryString?name=Mark&age=30
+	// router.GET("/getUrlData/:name/:age", getUrlData)
+	// router.POST("/getDataPost", getDataPost)
+
+	// // to group wise to add in routing and also to easy to add middleware in hare
+	// admin := router.Group("/admin", auth)
+	// {
+	// 	admin.GET("/getData", getData)
+	// }
+	// client := router.Group("/client")
+	// {
+	// 	client.GET("/getQueryString", getQueryString)
+	// }
+
+	// // router.Run() //default means port number 8080 to run the server
+
+	// // router.Run(":8080") // same as down
+	// // http.ListenAndServe(":8080", router)
+	// server := &http.Server{
+	// 	Addr:         ":8080",
+	// 	Handler:      router,
+	// 	ReadTimeout:  10 * time.Second,
+	// 	WriteTimeout: 10 * time.Second,
+	// }
+	// server.ListenAndServe()
+
+	// admin := router.Group("/admin", middleware.Authenticate)
+	// {
+	// 	admin.GET("/getData", getData)
+	// 	admin.GET("/getData1", getData1)
+	// }
+
+	// router.Use(middleware.Authenticate)  // used for required token using middleware and also the authentications also apply for all
+	router.GET("/getData", middleware.Authenticate, middleware.AddHeader, getData)
+	router.GET("/getData1", getData1)
+
+	router.GET("/getData2", getData2)
+	router.Run()
+}
+
+func getData(c *gin.Context) {
+	c.JSON(200, gin.H{
+		"data": "Hi GIN Framework is hare...",
+	})
+}
+
+// func getDataPost(c *gin.Context) {
+func getData1(c *gin.Context) {
+	body := c.Request.Body
+	value, _ := ioutil.ReadAll(body)
+	c.JSON(200, gin.H{
+		"data":     "Hi GIN Framework from Post methods is hare...",
+		"bodyData": string(value),
+	})
+}
+
+// func getQueryString(c *gin.Context) {
+func getData2(c *gin.Context) {
+	name := c.Query("name")
+	age := c.Query("age")
+	c.JSON(200, gin.H{
+		"data": "Hi GIN Framework get the name and also age is hare...",
+		"name": name,
+		"age":  age,
+	})
+}
+
+func getUrlData(c *gin.Context) {
+	name := c.Param("name")
+	age := c.Param("age")
+	c.JSON(200, gin.H{
+		"data": "Hi i am from the gatUrlData method",
+		"name": name,
+		"age":  age,
+	})
+}
